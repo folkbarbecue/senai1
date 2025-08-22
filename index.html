@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Verificação de Códigos de Barras</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@zxing/library@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Sistema de Verificação de Códigos de Barras</h1>
+            <p>Leia códigos de barras e verifique correspondência com estoque</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Aba de Solicitação -->
+            <div class="tab-section">
+                <h2>📋 Código de Barras de Solicitação</h2>
+                <div class="scanner-container">
+                    <video id="scanner-video" autoplay muted></video>
+                    <canvas id="scanner-canvas" style="display: none;"></canvas>
+                    <div class="scanner-overlay">
+                        <div class="scanner-frame"></div>
+                        <p>Posicione o código de barras dentro da área destacada</p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="start-scanner" class="btn btn-primary">🎥 Iniciar Scanner</button>
+                    <button id="stop-scanner" class="btn btn-secondary" disabled>⏹️ Parar Scanner</button>
+                    <button id="manual-input" class="btn btn-info">⌨️ Entrada Manual</button>
+                </div>
+                <div class="result-display">
+                    <h3>Código Lido:</h3>
+                    <div id="scanned-code" class="code-display">Nenhum código lido</div>
+                </div>
+            </div>
+
+            <!-- Aba de Estoque -->
+            <div class="tab-section">
+                <h2>📦 Verificação de Estoque</h2>
+                <div class="scanner-container">
+                    <video id="stock-video" autoplay muted></video>
+                    <canvas id="stock-canvas" style="display: none;"></canvas>
+                    <div class="scanner-overlay">
+                        <div class="scanner-frame"></div>
+                        <p>Escaneie o código de barras do produto no estoque</p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="start-stock-scanner" class="btn btn-primary">🎥 Iniciar Scanner</button>
+                    <button id="stop-stock-scanner" class="btn btn-secondary" disabled>⏹️ Parar Scanner</button>
+                    <button id="manual-stock-input" class="btn btn-info">⌨️ Entrada Manual</button>
+                </div>
+                <div class="result-display">
+                    <h3>Código do Estoque:</h3>
+                    <div id="stock-code" class="code-display">Nenhum código lido</div>
+                </div>
+            </div>
+
+            <!-- Resultado da Verificação -->
+            <div class="verification-section">
+                <h2>✅ Resultado da Verificação</h2>
+                <div id="verification-result" class="verification-display">
+                    <div class="status-indicator">
+                        <span class="status-text">Aguardando verificação...</span>
+                    </div>
+                </div>
+                <div class="verification-details">
+                    <div class="detail-item">
+                        <strong>Código de Solicitação:</strong>
+                        <span id="request-code-display">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Código do Estoque:</strong>
+                        <span id="stock-code-display">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Histórico -->
+            <div class="history-section">
+                <h2>📊 Histórico de Verificações</h2>
+                <div class="history-controls">
+                    <button id="clear-history" class="btn btn-warning">🗑️ Limpar Histórico</button>
+                </div>
+                <div id="history-list" class="history-list">
+                    <p class="empty-history">Nenhuma verificação realizada ainda</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para entrada manual -->
+    <div id="manual-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Entrada Manual de Código</h3>
+            <input type="text" id="manual-code-input" placeholder="Digite o código de barras" maxlength="50">
+            <div class="modal-buttons">
+                <button id="confirm-manual" class="btn btn-primary">Confirmar</button>
+                <button id="cancel-manual" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
